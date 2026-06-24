@@ -36,6 +36,23 @@ foreach ($path in @($distDir, $buildDir)) {
 # montar argumentos do pyinstaller de forma segura
 $pyArgs = @('--noconfirm','--onefile','--windowed','--name',$exeName)
 
+$excludeModules = @(
+    'PySide6.QtQml',
+    'PySide6.QtQuick',
+    'PySide6.QtPdf',
+    'PySide6.QtVirtualKeyboard',
+    'PySide6.QtOpenGL',
+    'PySide6.QtNetwork',
+    'PIL.AvifImagePlugin',
+    'PIL.WebPImagePlugin',
+    'PIL.ImageTk',
+    'PIL.ImageCms'
+)
+foreach ($module in $excludeModules) {
+    $pyArgs += '--exclude-module'
+    $pyArgs += $module
+}
+
 # incluir assets se existirem
 if (Test-Path "style.qss") {
     Write-Host "Incluindo style.qss no bundle"

@@ -10,7 +10,7 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=['PySide6.QtQml', 'PySide6.QtQuick', 'PySide6.QtPdf', 'PySide6.QtVirtualKeyboard', 'PySide6.QtOpenGL', 'PySide6.QtNetwork', 'PIL.AvifImagePlugin', 'PIL.WebPImagePlugin', 'PIL.ImageTk', 'PIL.ImageCms'],
     noarchive=False,
     optimize=0,
 )
