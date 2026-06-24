@@ -1,0 +1,237 @@
+/* Modern dark theme QSS for Alq Tool */
+/* Palette
+   - Base: #0b1116 (very dark)
+   - Surface: #0f232b
+   - Accent: #4fb8ff
+   - Soft text: #dbeefc
+   - Muted: #7f98a6
+*/
+
+QWidget {
+  background-color: #0b1116;
+  color: #dbeefc;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10.25pt;
+}
+
+/* General input fields */
+QLineEdit, QSpinBox, QComboBox, QTextEdit, QPlainTextEdit {
+  background-color: #0f232b;
+  border: 1px solid #152a2f;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #e6f6ff;
+  selection-background-color: rgba(79,184,255,0.12);
+}
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QSpinBox:focus, QComboBox:focus {
+  border: 1px solid rgba(79,184,255,0.95); /* accent */
+  outline: none;
+}
+
+/* Placeholder color for inputs: not all Qt versions support attribute comparison selectors.
+   Use placeholder styling via code or leave default for maximum compatibility. */
+
+/* Buttons */
+QPushButton {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #16313a, stop:1 #0f2530);
+  border: 1px solid #18333a;
+  color: #e6f6ff;
+  border-radius: 10px;
+  padding: 8px 14px;
+  min-height: 30px;
+}
+QPushButton:hover {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1b464f, stop:1 #0f3540);
+}
+QPushButton:pressed {
+  background-color: #0b262c;
+}
+QPushButton:disabled {
+  color: rgba(219,238,252,0.45);
+  background-color: #0c161a;
+  border: 1px solid #0f2227;
+}
+
+/* Primary CTA */
+QPushButton[primary="true"] {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6fd1ff, stop:1 #3aa0ff);
+  color: #042029;
+  border: 1px solid rgba(74,170,255,0.9);
+}
+QPushButton[primary="true"]:hover {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #83dbff, stop:1 #56bfff);
+}
+
+/* Card / slot look */
+QPushButton[slot="true"] {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #07171b, stop:1 #0e2a2f);
+  border: 1px solid #12313a;
+  border-radius: 12px;
+  color: #cfeeff;
+  padding: 10px 12px;
+  min-height: 54px;
+  text-align: left;
+}
+QPushButton[slot="true"] QLabel { color: #d9f3ff; }
+QPushButton[slot="true"]:hover {
+  border: 1px solid rgba(79,184,255,0.2);
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #083036, stop:1 #0f3340);
+}
+
+/* Selected slot - subtle glow */
+QPushButton[slot="true"][selected="true"] {
+  border: 2px solid rgba(79,184,255,0.95);
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0b5167, stop:1 #08323a);
+}
+
+/* Labels */
+QLabel#title {
+  font-size: 15pt;
+  font-weight: 700;
+  color: #9bd0ff;
+}
+QLabel#subtitle {
+  font-size: 11pt;
+  color: #93b8cc;
+}
+
+/* Frames and panels */
+QFrame#panel, QWidget#panel {
+  background-color: #071116;
+  border: 1px solid #0f232b;
+  border-radius: 12px;
+}
+
+/* Scrollbar */
+QScrollBar:vertical {
+  background: transparent;
+  width: 12px;
+  margin: 8px 0 8px 0;
+}
+QScrollBar::handle:vertical {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #16313a, stop:1 #0f2b33);
+  min-height: 20px;
+  border-radius: 6px;
+  border: 1px solid #183244;
+}
+QScrollBar::handle:vertical:hover { background: #214a55; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; }
+
+/* Tables and lists */
+QTableView, QListView, QTreeView {
+  background-color: transparent;
+  alternate-background-color: rgba(255,255,255,0.02);
+  border: none;
+  selection-background-color: rgba(79,184,255,0.12);
+  selection-color: #dff8ff;
+}
+
+/* Tool buttons (for icons) */
+QToolButton {
+  background: transparent;
+  border: none;
+  padding: 6px;
+}
+QToolButton:hover { background-color: rgba(255,255,255,0.02); border-radius: 8px; }
+
+/* Make the Alq type toolbutton look like the day QComboBox */
+QToolButton[combo="true"] {
+  background-color: #0f232b;
+  border: 1px solid #1f3640;
+  color: #e6f6ff;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+QToolButton[combo="true"]:hover {
+  border: 1px solid rgba(79,184,255,0.95);
+}
+QMenu {
+  background-color: #0f232b;
+  color: #e6f6ff;
+  border: 1px solid #1f3640;
+  padding: 4px;
+}
+QMenu::item {
+  padding: 6px 10px;
+}
+QMenu::item:selected {
+  background-color: rgba(79,184,255,0.12);
+}
+/* Hide the default check indicator in menus and use color highlight instead */
+QMenu::indicator {
+  width: 0px;
+  height: 0px;
+}
+
+/* When an action is checked, highlight it with the accent color instead of showing a check icon */
+QMenu::item:checked {
+  background-color: rgba(79,184,255,0.22);
+  color: #eaffff;
+  font-weight: 600;
+}
+
+/* Ensure selected (hover) state also shows accent clearly */
+QMenu::item:selected {
+  background-color: rgba(79,184,255,0.16);
+  color: #e6f6ff;
+}
+/* adjust the menu arrow indicator spacing to avoid overlapping */
+QToolButton[combo="true"]::menu-arrow {
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+}
+
+/* Small utility tweaks */
+QLabel#muted { color: #7f98a6; }
+QLabel#error { color: #ff7b7b; }
+
+/* Checkbox style */
+QCheckBox {
+  spacing: 6px;
+  color: #dbeefc;
+}
+QCheckBox::indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #18333a;
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0f2a2f, stop:1 #071a1d);
+}
+QCheckBox::indicator:checked {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6fd1ff, stop:1 #3aa0ff);
+  border: 1px solid rgba(79,184,255,0.95);
+}
+
+/* Spinboxes and double spinboxes to match inputs */
+QSpinBox, QDoubleSpinBox {
+  background-color: #0f232b;
+  border: 1px solid #152a2f;
+  border-radius: 6px;
+  padding: 4px 8px;
+  min-height: 26px;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button,
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+  subcontrol-origin: border;
+}
+
+/* Icon preview (a QLabel in the UI) */
+QLabel {
+  /* generic tweaks for better contrast */
+}
+/* Specific preview styling can be adjusted by naming the widget (objectName) if desired */
+
+/* Spinners / progress */
+QProgressBar {
+  border-radius: 8px;
+  background-color: #071217;
+  color: #cfeeff;
+  border: 1px solid #12242b;
+}
+QProgressBar::chunk {
+  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3aa0ff, stop:1 #6fd1ff);
+  border-radius: 8px;
+}
+
+/* End of modern QSS */

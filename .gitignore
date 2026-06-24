@@ -1,0 +1,15 @@
+.vs/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.venv/
+dist/
+build/
+venv/
+ALQUIMIAS/
+UI/itemicon/.cache_png/
+*.log
+*.tmp
+*.bak
